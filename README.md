@@ -50,6 +50,7 @@ AI processing and simulation may run on a laptop; local safety must remain indep
 - [x] Kinect USB enumeration
 - [x] Clone Jazzy branch of upstream Kobuki project and import third-party repositories
 - [x] Workspace build completed on Raspberry Pi 4: 51 packages in 41 min 58 s; 37 packages emitted stderr output, no failed packages reported. Runtime validation pending.
+- [x] Verify ROS 2 package discovery and `kobuki_node/kobuki_ros_node` executable availability
 - [ ] Verify internal controller, battery and sensor telemetry
 - [ ] Safe motor and odometry testing
 - [ ] Kinect RGB/depth streaming
