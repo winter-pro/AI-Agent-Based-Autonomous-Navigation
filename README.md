@@ -49,7 +49,7 @@ AI processing and simulation may run on a laptop; local safety must remain indep
 - [x] Kobuki FTDI USB interface and serial device detection
 - [x] Kinect USB enumeration
 - [x] Clone Jazzy branch of upstream Kobuki project and import third-party repositories
-- [ ] Complete dependencies and verify workspace build
+- [x] Workspace build completed on Raspberry Pi 4: 51 packages in 41 min 58 s; 37 packages emitted stderr output, no failed packages reported. Runtime validation pending.
 - [ ] Verify internal controller, battery and sensor telemetry
 - [ ] Safe motor and odometry testing
 - [ ] Kinect RGB/depth streaming
