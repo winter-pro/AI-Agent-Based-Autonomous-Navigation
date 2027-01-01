@@ -41,30 +41,42 @@ AI processing and simulation may run on a laptop; local safety must remain indep
 | Navigation | Nav2 (planned) |
 | AI orchestration | LangGraph (planned) |
 
-## Development status — 2026-12-15
+## Development status — 2026-12-31
 
-- [x] Ubuntu Server and SSH setup
-- [x] ROS 2 Jazzy Desktop installation
-- [x] ROS publisher/subscriber demo
-- [x] Kobuki FTDI USB interface and serial device detection
-- [x] Kinect USB enumeration
-- [x] Clone Jazzy branch of upstream Kobuki project and import third-party repositories
-- [x] Workspace build completed on Raspberry Pi 4: 51 packages in 41 min 58 s; 37 packages emitted stderr output, no failed packages reported. Runtime validation pending.
-- [x] Verify ROS 2 package discovery and `kobuki_node/kobuki_ros_node` executable availability
-- [ ] Verify internal controller, battery and sensor telemetry
-- [ ] Safe motor and odometry testing
-- [ ] Kinect RGB/depth streaming
-- [ ] SLAM, localization and Nav2
-- [ ] AI semantic layer and mobile application
-- [ ] Integrated performance and safety evaluation
+| Milestone | Status | Evidence / remaining work |
+|---|---|---|
+| Raspberry Pi 4, Ubuntu and SSH | ✅ Operational | Remote terminal connection restored |
+| ROS 2 Jazzy and upstream Kobuki workspace | ✅ Operational | Existing workspace sources and launches |
+| Kobuki hardware driver | ✅ Verified at runtime | Non-simulation mode on `/dev/kobuki`; controller reports hardware 1.0.4 / firmware 1.1.4 |
+| ROS 2 robot topics | ✅ Available | Velocity and odometry interfaces discovered |
+| Safe motion and odometry validation | 🟡 In progress | User proceeded after manual-control test; no logged wheel/encoder/odometry measurements yet |
+| Kinect V1 USB recognition | ✅ Verified | Microsoft Kinect motor, audio and camera enumerated |
+| OpenNI2 compatibility | ✅ Verified | Built libfreenect 0.7.5 bridge; one Kinect device listed |
+| ROS 2 RGB/depth topics | ✅ Available | Camera node exposes image and camera-info topics |
+| Live RGB/depth frame rates and validity | 🟡 Pending | Topic availability is not proof of valid frames |
+| Depth-to-LaserScan and SLAM | ⬜ Pending | Verify depth stream, scan geometry and TF before mapping |
+| Localization and Nav2 | ⬜ Pending | Validate odometry, map and costmaps before autonomous motion |
+| Conversational navigation / AI and mobile interface | ⬜ Planned | Keep safety and motion validation deterministic |
 
-USB enumeration does not establish that motors, camera streaming or internal electronics are operational.
+### Latest integration evidence
+
+![Kinect detected by OpenNI2 after bridge installation](docs/images/kinect-device-detection.webp)
+
+*OpenNI2 reports `freenect://0` from Microsoft. Device recognition is successful; LED/serial query warnings remain.*
+
+![ROS 2 RGB and depth topics](docs/images/ros-camera-topics.webp)
+
+*ROS 2 camera topics are available. Live frame rates and measurements still require verification.*
+
+See the [31 December integration report](docs/integration-2026-12-31.md) for additional screenshots, commands, observed limitations and the next test checklist.
 
 ## Documentation
 
 - [Installation and troubleshooting](docs/setup.md)
 - [Hardware and safety](docs/hardware.md)
 - [Development log](CHANGELOG.md)
+- [31 December integration report and evidence](docs/integration-2026-12-31.md)
+- [Team contribution and review workflow](CONTRIBUTING.md)
 
 ## Upstream references
 

@@ -8,7 +8,7 @@
 
 ## Verified detection
 
-Linux enumerated the Kobuki FTDI USB serial interface (0403:6001), with /dev/ttyUSB0, and Kinect USB devices. This does not verify the motor controller or depth streaming.
+Linux enumerated the Kobuki FTDI USB serial interface (0403:6001), with /dev/ttyUSB0, and Kinect USB devices. USB enumeration alone does not verify the motor controller or depth streaming. On 31 December, the ROS 2 Kobuki driver subsequently received a hardware/firmware version response in real-hardware mode and OpenNI2 recognized one Kinect after installing the compatibility bridge. These are separate from measured motor/odometry and valid-frame tests.
 
 ```bash
 lsusb
@@ -27,8 +27,8 @@ Do not command motors until the internal controller and wiring are verified, tel
 
 ## Next tests
 
-1. Read battery and sensor telemetry without motion.
+1. Read battery and sensor telemetry without motion; verify the independent stop and supply under load.
 2. Verify encoder and odometry data.
 3. Perform bounded low-speed motor tests under supervision.
-4. Validate Kinect RGB and depth streams using a compatible driver.
+4. Validate Kinect RGB and depth streams using the now-installed OpenNI2/libfreenect compatibility driver, including frame rate, calibration and usable depth values.
 5. Integrate mapping, localization and collision avoidance.
